@@ -7,12 +7,12 @@ use std::{
     collections::HashMap,
     sync::{Arc, Mutex},
 };
-use tauri::{EventHandler, Window};
+use tauri::{EventId, Listener, WebviewWindow as Window};
 
 pub static ACTIVE_OBD: Lazy<Mutex<Option<Arc<Mutex<OBD>>>>> = Lazy::new(|| Mutex::new(None));
-pub static USER_COMMAND_LISTENER: Lazy<Mutex<Option<EventHandler>>> =
+pub static USER_COMMAND_LISTENER: Lazy<Mutex<Option<EventId>>> =
     Lazy::new(|| Mutex::new(None));
-pub static READINESS_TESTS_LISTENER: Lazy<Mutex<Option<EventHandler>>> =
+pub static READINESS_TESTS_LISTENER: Lazy<Mutex<Option<EventId>>> =
     Lazy::new(|| Mutex::new(None));
 
 pub(crate) static CUSTOM_PIDS_TRACKED: Lazy<Mutex<HashMap<String, CustomPid>>> =

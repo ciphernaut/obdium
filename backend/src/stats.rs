@@ -6,7 +6,7 @@ use std::{
     sync::{Arc, Mutex},
     time::Duration,
 };
-use tauri::{async_runtime::spawn, Window};
+use tauri::{async_runtime::spawn, Emitter, WebviewWindow as Window};
 use tokio::time;
 
 use crate::bridge::CUSTOM_PIDS_TRACKED;

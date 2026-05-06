@@ -19,7 +19,7 @@ use obdium::{Command, PAUSE_OBD_COUNT};
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
-use tauri::{async_runtime::spawn, Window};
+use tauri::{async_runtime::spawn, Emitter, Listener, WebviewWindow as Window};
 use tokio::time::sleep;
 
 // "Listen" events
@@ -61,10 +61,7 @@ pub fn listen_send_pids(window: &Arc<Window>, obd: &Arc<Mutex<OBD>>) {
 
 pub fn listen_track_custom_pid(window: &Arc<Window>) {
     window.listen("track-custom-pid", move |event| {
-        let payload = match event.payload() {
-            Some(payload) => payload,
-            None => return,
-        };
+        let payload = event.payload();
 
         println!("Request to track custom pid: {payload}");
 
@@ -82,10 +79,7 @@ pub fn listen_track_custom_pid(window: &Arc<Window>) {
     });
 
     window.listen("remove-custom-pid", move |event| {
-        let pid_name = match event.payload() {
-            Some(pid_name) => pid_name,
-            None => return,
-        };
+        let pid_name = event.payload();
 
         println!("Request to remove custom pid: {pid_name}");
 
@@ -134,7 +128,7 @@ pub fn listen_decode_vin(window: &Window) {
     let window_arc = Arc::new(window.clone());
     let window_clone = Arc::clone(&window_arc);
     window_clone.listen("decode-vin", move |event| {
-        let vin = match VIN::new(event.payload().unwrap().replace("\"", "")) {
+        let vin = match VIN::new(event.payload().replace("\"", "")) {
             Ok(vin) => vin,
             Err(err) => {
                 // emit error
@@ -215,10 +209,7 @@ pub fn listen_connect_elm(window: &Arc<Window>) {
     let window_clone = Arc::clone(&window_arc);
 
     window_clone.listen("connect-elm", move |event| {
-        let payload = match event.payload() {
-            Some(payload) => payload,
-            None => return,
-        };
+        let payload = event.payload();
 
         let connect_payload: ConnectPaylod = match serde_json::from_str(payload) {
             Ok(p) => p,
@@ -321,10 +312,7 @@ pub fn listen_disconnect_elm(window: &Arc<Window>) {
 pub fn listen_change_obd_settings(window: &Arc<Window>, obd: &Arc<Mutex<OBD>>) {
     let obd_arc = Arc::clone(obd);
     window.listen("settings-changed", move |event| {
-        let payload = match event.payload() {
-            Some(payload) => payload,
-            None => return,
-        };
+        let payload = event.payload();
 
         let setting: Setting = match serde_json::from_str(payload) {
             Ok(p) => p,
@@ -400,10 +388,7 @@ pub fn listen_run_user_command(window: &Arc<Window>) {
         PAUSE_OBD_COUNT.fetch_add(1, Ordering::Relaxed);
         std::thread::sleep(Duration::from_millis(50));
 
-        let command = match event.payload() {
-            Some(command) => command.replace("\"", ""),
-            None => return,
-        };
+        let command = event.payload().replace("\"", "");
 
         let obd_arc = {
             let active = ACTIVE_OBD.lock().unwrap();
@@ -447,10 +432,7 @@ pub fn listen_run_user_command(window: &Arc<Window>) {
 pub fn listen_set_unit_preferences(window: &Arc<Window>, obd: &Arc<Mutex<OBD>>) {
     let obd_arc = Arc::clone(obd);
     window.listen("set-unit-preferences", move |event| {
-        let payload = match event.payload() {
-            Some(payload) => payload,
-            None => return,
-        };
+        let payload = event.payload();
         println!("Setting unit preference to {}", payload);
 
         let mut obd = obd_arc.lock().unwrap();

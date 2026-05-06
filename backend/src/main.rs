@@ -21,7 +21,7 @@ use std::{
     thread::sleep,
     time::Duration,
 };
-use tauri::{async_runtime::spawn, Manager, Window};
+use tauri::{async_runtime::spawn, Listener, Manager, WebviewWindow as Window};
 
 use crate::bridge::events::listen_track_custom_pid;
 
@@ -68,8 +68,11 @@ fn connect_obd(window: &Window, port: String, baud_rate: u32, protocol: u8) -> O
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_fs::init())
         .setup(|app| {
-            let window = app.get_window("main").unwrap();
+            let window = app.get_webview_window("main").unwrap();
             let frontend_ready = Arc::new(AtomicBool::new(false));
 
             spawn(async move {
