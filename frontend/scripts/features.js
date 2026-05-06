@@ -1,6 +1,6 @@
 const { emit, listen } = window.__TAURI__.event;
 const { save } = window.__TAURI__.dialog;
-const { writeFile } = window.__TAURI__.fs;
+const { writeTextFile } = window.__TAURI__.fs;
 const invoke = window.__TAURI__.invoke;
 import { saveConnectionConfig } from "./settings.js";
 
@@ -63,7 +63,7 @@ export async function exportDtcs(autoSave) {
     }
   }
 
-  await writeFile({ path, contents: JSON.stringify(totalJSON, null, 2) });
+  await writeTextFile(path, JSON.stringify(totalJSON, null, 2));
 }
 
 export async function connectElm(baudRate, serialPort, protocol) {

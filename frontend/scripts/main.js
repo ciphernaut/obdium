@@ -1,7 +1,8 @@
 const { listen, emit } = window.__TAURI__.event;
 const { save } = window.__TAURI__.dialog;
-const { writeFile, removeFile } = window.__TAURI__.fs;
-const { appWindow } = window.__TAURI__.window;
+const { writeTextFile, remove } = window.__TAURI__.fs;
+const { getCurrentWindow } = window.__TAURI__.window;
+const appWindow = getCurrentWindow();
 
 import {
   clearDtcs,
@@ -203,7 +204,7 @@ imTestExportButton.addEventListener("click", async () => {
     return;
   }
 
-  await writeFile({ path, contents: JSON.stringify(totalJSON, null, 2) });
+  await writeTextFile(path, JSON.stringify(totalJSON, null, 2));
 });
 
 const vinExportButton = document.getElementById("vin-export");
@@ -232,14 +233,14 @@ vinExportButton.addEventListener("click", async () => {
     return;
   }
 
-  await writeFile({ path, contents: JSON.stringify(vinObj, null, 2) });
+  await writeTextFile(path, JSON.stringify(vinObj, null, 2));
 });
 
 appWindow.listen("tauri://close-requested", async () => {
   // check if delete logs on exit setting is set
   if (window.deleteLogsOnExit && window.logFilePath) {
     try {
-      removeFile(window.logFilePath);
+      remove(window.logFilePath);
     } catch (err) {
       console.error("Error when trying to delete log:", err);
     }
