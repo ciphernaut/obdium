@@ -85,35 +85,46 @@ For any questions about the implementation or logic behind OBDium, feel free to 
 1. **Install Rust**  
    Download and install from [rust-lang.org](https://www.rust-lang.org/tools/install).
 
-2. **Install Tauri**
+2. **Install Tauri CLI**
 
    ```sh
-   cargo install tauri-cli --version 1.6.5
+   cargo install tauri-cli --version 2.11.1
    ```
 
-3. **Clone the repository**
+3. **Install Linux build dependencies**
+
+   On Ubuntu 24.04, install the GTK/WebKit stack used by Tauri 2:
+
+   ```sh
+   sudo apt install build-essential libgtk-3-dev libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev libsoup2.4-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+   ```
+
+4. **Clone the repository**
 
    ```sh
    git clone https://github.com/provrb/obdium.git
    cd obdium
    ```
 
-4. Download SQLite Databases with Git LFS
+5. Download SQLite Databases with Git LFS
   
    ```sh
    git lfs fetch
    ```
 
-5. **Build the project**
+6. **Build the project**
 
    ```sh
    cargo tauri build
    ```
 
-6. **Find the application**:
+7. **Find the application**:
 
-   - The file built will be located in: `backend/target/release`
-   - MSI and NSIS installers will be located in: `backend/target/release/bundle`
+   - The application binary will be located in: `backend/target/release`
+   - Linux bundles will be located in:
+     - `backend/target/release/bundle/deb`
+     - `backend/target/release/bundle/rpm`
+     - `backend/target/release/bundle/appimage`
 
 ## Usage
 
