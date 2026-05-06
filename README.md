@@ -106,11 +106,13 @@ For any questions about the implementation or logic behind OBDium, feel free to 
    cd obdium
    ```
 
-5. Download SQLite Databases with Git LFS
+5. Download SQLite Databases with Git LFS and check them out
   
    ```sh
-   git lfs fetch
+   git lfs pull
    ```
+
+   The `.sqlite` files under `backend/data/` must be real database files before building. If they still look like LFS pointer text files, run `git lfs checkout backend/data/*.sqlite`.
 
 6. **Build the project**
 
