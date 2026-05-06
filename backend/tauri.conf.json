@@ -5,7 +5,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["deb", "rpm"],
     "resources": [
       "./data/vpic.sqlite",
       "./data/code-descriptions.sqlite",

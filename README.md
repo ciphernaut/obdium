@@ -126,7 +126,7 @@ For any questions about the implementation or logic behind OBDium, feel free to 
    - Linux bundles will be located in:
      - `backend/target/release/bundle/deb`
      - `backend/target/release/bundle/rpm`
-     - `backend/target/release/bundle/appimage`
+   - AppImage builds are still supported, but they are not produced by default because they take longer to package on this host. Build one explicitly with `cargo tauri build --bundles appimage`.
 
 ## Usage
 
